@@ -1,0 +1,7 @@
+PASS byte-identical analysis and journal tables from the full raw-data rebuild
+PASS seven byte-identical PNGs and seven vector PDFs, including the graphical abstract
+PASS identical panel, decisions, replay forecasts and target files
+PASS byte-identical raw metrics
+PASS approved snapshot digest reproduced
+bfa059a4f2e89fff601963f578f9f546d0329ccb1e034503e0ac794ebb957dfa  project/audit/locked.sha256
+bfa059a4f2e89fff601963f578f9f546d0329ccb1e034503e0ac794ebb957dfa  proof/RESULTS.sha256

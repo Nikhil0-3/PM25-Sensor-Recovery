@@ -1,0 +1,3 @@
+manuscript/manuscript.pdf  18 pages  28 unique DOI links
+reference_audit.pdf  4 pages  28 unique DOI links
+PASS no overfull boxes, undefined references, missing character diagnostics or missing DOI links.

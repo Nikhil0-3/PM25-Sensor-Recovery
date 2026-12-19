@@ -1,0 +1,16 @@
+test_analytic_derivatives (test_design.Design.test_analytic_derivatives) ... ok
+test_audit (test_design.Design.test_audit) ... ok
+test_center (test_design.Design.test_center) ... ok
+test_features (test_design.Design.test_features) ... ok
+test_mask_future (test_design.Design.test_mask_future) ... ok
+test_single_reveal (test_design.Design.test_single_reveal) ... ok
+test_ties (test_design.Design.test_ties) ... ok
+test_calendar (test_stats.StatisticalChecks.test_calendar) ... ok
+test_p (test_stats.StatisticalChecks.test_p) ... ok
+test_seasons (test_stats.StatisticalChecks.test_seasons) ... ok
+test_uniform (test_stats.StatisticalChecks.test_uniform) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 1.021s
+
+OK

@@ -1,0 +1,49 @@
+make: Entering directory '/workspace/scratch/451cafe0b1a1/repeat/code'
+python inference.py | tee ../logs/metrics.txt
+TEST | Beijing | next-hour PM2.5 | units: ug/m3 | single retrieval
+Primary origins: 6704 | mask replicates: 5 | ensemble seeds: 17,43,101
+95% paired bootstrap: 20000 replicates, 7-day calendar blocks within seasons
+     policy     mae    lo95    hi95    rmse  regret
+   proposed 10.5333  9.4143 11.7752 20.5343  0.6904
+    matched 10.5326  9.4154 11.7702 20.5218  0.6896
+  aggregate 10.5418  9.4172 11.7867 20.5590  0.6988
+      fixed 10.6649  9.5238 11.9325 20.9746  0.8219
+     oldest 10.6079  9.4848 11.8526 20.7514  0.7650
+uncertainty 10.5829  9.4592 11.8314 20.6297  0.7400
+     random 10.7543  9.6030 12.0332 21.1903  0.9114
+       dime 10.6214  9.4971 11.8687 20.7282  0.7785
+      scout 10.5457  9.4258 11.7879 20.6157  0.7027
+       none 11.3379 10.0966 12.7164 22.3390      --
+        all  9.6057  8.6375 10.6851 18.7156      --
+     oracle  9.8429  8.8001 11.0010 19.2345  0.0000
+Transfer | six correlated stations, 24-hour gaps
+  policy     mae    lo95    hi95    rmse  regret
+proposed 16.0714 14.0284 18.2713 32.3608  1.6295
+ matched 15.8970 13.8628 18.0892 32.1049  1.4550
+Relative MAE improvement (%) | familywise 95% intervals | two-sided bootstrap vs margin
+      hyp    baseline  gain_pct  lo_fwer95  hi_fwer95  margin_pct  p_margin  p_margin_adjusted      decision
+       H1     matched -0.006988  -0.132592   0.123867           0  0.890355           1.000000  inconclusive
+       H2      random  2.055368   1.680745   2.402753           1  0.000100           0.000900     supported
+       H2       fixed  1.233598   0.840717   1.630379           1  0.105795           0.952152  inconclusive
+       H2      oldest  0.703613   0.447395   0.982380           1  0.002600           0.023399 not supported
+       H2 uncertainty  0.468887   0.194597   0.743206           1  0.000100           0.000900 not supported
+       H3     matched -1.097152  -1.529380  -0.664146           0  0.000100           0.000900 not supported
+secondary        dime  0.829289   0.595130   1.099614           0  0.000100           0.000900     supported
+secondary       scout  0.117172  -0.027966   0.278054           0  0.028499           0.256487  inconclusive
+secondary        none  7.096215   6.299347   7.821162           0  0.000100           0.000900     supported
+H1 inconclusive | H2 not supported | H3 not supported
+python verify.py | tee ../logs/checks.txt
+PASS 19 recorded decision archives match pre-evaluation hashes
+PASS all 48 sweep rows, fold means and 4 validation-only minimum choices
+PASS independent prediction replay primary 33520 decisions 17 policies
+PASS independent prediction replay transfer 33520 decisions 12 policies
+PASS independent prediction replay partial 9980 decisions 12 policies
+PASS 27 paired contrasts, 9-comparison correction, interval decisions, 16 stress cells
+python check_inference.py | tee ../logs/interval_check.txt
+PASS pointwise 95% intervals for every primary and transfer policy
+PASS 7 day blocks, 9 paired contrasts, ordinary and simultaneous bounds, all p-values
+PASS 3 day blocks, 9 paired contrasts, ordinary and simultaneous bounds, all p-values
+PASS 14 day blocks, 9 paired contrasts, ordinary and simultaneous bounds, all p-values
+python review.py | tee ../logs/snapshot.txt
+Numerical snapshot SHA-256 bfa059a4f2e89fff601963f578f9f546d0329ccb1e034503e0ac794ebb957dfa
+make: Leaving directory '/workspace/scratch/451cafe0b1a1/repeat/code'

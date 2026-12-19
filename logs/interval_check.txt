@@ -1,0 +1,4 @@
+PASS pointwise 95% intervals for every primary and transfer policy
+PASS 7 day blocks, 9 paired contrasts, ordinary and simultaneous bounds, all p-values
+PASS 3 day blocks, 9 paired contrasts, ordinary and simultaneous bounds, all p-values
+PASS 14 day blocks, 9 paired contrasts, ordinary and simultaneous bounds, all p-values

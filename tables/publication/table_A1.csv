@@ -1,0 +1,16 @@
+symbol,definition
+"$t,i,j$","Decision hour, source station and destination station"
+"$J,C_t,m_t$","Number of destinations, candidate set and its size"
+"$y_{j,t+1}$",Observed next-hour concentration in µg/m³
+"$X_t,X_t^{(i)}$",Masked record before and after retrieving source i
+"$F_j,e_{tj}(i)$",Forecast function and signed error at destination j
+"$L_t(i),L_t(0)$",Mean absolute error after action i and with no request
+"$P,B,E_P,E_B$","Policy, comparator and their respective mean losses"
+$R_B$,Percentage reduction in mean loss relative to B
+"$g_{tij},z_{tij}$",Raw and centered gains in absolute error at j
+"$k,u$",Candidate summation index and historical hour
+"$r_{tij},\bar r_{ti},\bar z_{ti}$",Predicted gain and destination means of predictions and targets
+"$\lambda,\mathcal L_t$",Auxiliary weight and training loss per decision
+"$d_{tij},\bar d_{ti}$",Prediction residual for a centered gain and its destination mean
+"$A,D$",Adjacency with self-links and diagonal degree matrix
+"$b,M,q$","Bootstrap count, test margin and smaller tail count"

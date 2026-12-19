@@ -1,0 +1,634 @@
+{
+ "1": {
+  "title": "Calendar splits for forecasting and policy learning. End dates are exclusive. Days count dates with eligible hours.",
+  "headers": [
+   "Start",
+   "End",
+   "Role",
+   "Possible",
+   "Eligible",
+   "Days"
+  ],
+  "rows": [
+   [
+    "2013-03-01",
+    "2014-03-01",
+    "Initial fit",
+    "8735",
+    "7220",
+    "341"
+   ],
+   [
+    "2014-03-01",
+    "2014-09-01",
+    "Label block 1",
+    "4415",
+    "3281",
+    "171"
+   ],
+   [
+    "2014-09-01",
+    "2015-03-01",
+    "Label block 2",
+    "4343",
+    "3053",
+    "166"
+   ],
+   [
+    "2015-03-01",
+    "2015-09-01",
+    "Validation 1",
+    "4415",
+    "3460",
+    "182"
+   ],
+   [
+    "2015-09-01",
+    "2016-03-01",
+    "Validation 2",
+    "4367",
+    "3422",
+    "176"
+   ],
+   [
+    "2016-03-01",
+    "2017-03-01",
+    "Final test",
+    "8759",
+    "6704",
+    "353"
+   ]
+  ]
+ },
+ "2": {
+  "title": "Validation minima in µg/m³. Weight denotes the auxiliary coefficient for the station model and the matrix penalty for the other models.",
+  "headers": [
+   "Family",
+   "Widths",
+   "Rate",
+   "Weight",
+   "Fold 1",
+   "Fold 2",
+   "Mean"
+  ],
+  "rows": [
+   [
+    "Tuned aggregate",
+    "64/32",
+    "0.0010",
+    "0.0010",
+    "8.925730",
+    "11.474024",
+    "10.199877"
+   ],
+   [
+    "Adapted DIME",
+    "32/16",
+    "0.0005",
+    "0.0000",
+    "8.980932",
+    "11.540965",
+    "10.260949"
+   ],
+   [
+    "Station loss",
+    "32/16",
+    "0.0010",
+    "0.1000",
+    "8.913078",
+    "11.492852",
+    "10.202965"
+   ],
+   [
+    "Adapted Scout",
+    "32/16",
+    "0.0010",
+    "0.0010",
+    "8.950577",
+    "11.488658",
+    "10.219617"
+   ]
+  ]
+ },
+ "3": {
+  "title": "Three-station outages. Errors and regret use µg/m³. Intervals apply to MAE. Worse denotes a strict loss increase over no request. Dashes mark different budgets.",
+  "headers": [
+   "Policy",
+   "MAE",
+   "95% interval",
+   "RMSE",
+   "Regret",
+   "Worse (%)"
+  ],
+  "rows": [
+   [
+    "Station loss",
+    "10.5333",
+    "[9.4143, 11.7752]",
+    "20.5343",
+    "0.6904",
+    "31.12"
+   ],
+   [
+    "Matched control",
+    "10.5326",
+    "[9.4154, 11.7702]",
+    "20.5218",
+    "0.6896",
+    "31.09"
+   ],
+   [
+    "Tuned aggregate",
+    "10.5418",
+    "[9.4172, 11.7867]",
+    "20.5590",
+    "0.6988",
+    "31.13"
+   ],
+   [
+    "Fixed priority",
+    "10.6649",
+    "[9.5238, 11.9325]",
+    "20.9746",
+    "0.8219",
+    "32.79"
+   ],
+   [
+    "Oldest first",
+    "10.6079",
+    "[9.4848, 11.8526]",
+    "20.7514",
+    "0.7650",
+    "32.05"
+   ],
+   [
+    "Uncertainty",
+    "10.5829",
+    "[9.4592, 11.8314]",
+    "20.6297",
+    "0.7400",
+    "31.84"
+   ],
+   [
+    "Uniform random",
+    "10.7543",
+    "[9.6030, 12.0332]",
+    "21.1903",
+    "0.9114",
+    "34.32"
+   ],
+   [
+    "Adapted DIME",
+    "10.6214",
+    "[9.4971, 11.8687]",
+    "20.7282",
+    "0.7785",
+    "33.11"
+   ],
+   [
+    "Adapted Scout",
+    "10.5457",
+    "[9.4258, 11.7879]",
+    "20.6157",
+    "0.7027",
+    "30.84"
+   ],
+   [
+    "No request",
+    "11.3379",
+    "[10.0966, 12.7164]",
+    "22.3390",
+    "—",
+    "0.00"
+   ],
+   [
+    "All current",
+    "9.6057",
+    "[8.6375, 10.6851]",
+    "18.7156",
+    "—",
+    "23.76"
+   ],
+   [
+    "Hindsight",
+    "9.8429",
+    "[8.8001, 11.0010]",
+    "19.2345",
+    "0.0000",
+    "5.53"
+   ]
+  ]
+ },
+ "4": {
+  "title": "Relative MAE reductions and simultaneous 95% intervals in percent. Both two-sided probabilities test the listed margin. Adjustment covers nine comparisons.",
+  "headers": [
+   "Test",
+   "Comparator",
+   "Gain",
+   "Interval",
+   "Margin",
+   "Raw p",
+   "Adjusted p"
+  ],
+  "rows": [
+   [
+    "H1",
+    "Matched control",
+    "-0.007",
+    "[-0.133, 0.124]",
+    "0",
+    "0.890355",
+    "1.000000"
+   ],
+   [
+    "H2",
+    "Uniform random",
+    "+2.055",
+    "[1.681, 2.403]",
+    "1",
+    "0.000100",
+    "0.000900"
+   ],
+   [
+    "H2",
+    "Fixed priority",
+    "+1.234",
+    "[0.841, 1.630]",
+    "1",
+    "0.105795",
+    "0.952152"
+   ],
+   [
+    "H2",
+    "Oldest first",
+    "+0.704",
+    "[0.447, 0.982]",
+    "1",
+    "0.002600",
+    "0.023399"
+   ],
+   [
+    "H2",
+    "Uncertainty",
+    "+0.469",
+    "[0.195, 0.743]",
+    "1",
+    "0.000100",
+    "0.000900"
+   ],
+   [
+    "H3",
+    "Matched control",
+    "-1.097",
+    "[-1.529, -0.664]",
+    "0",
+    "0.000100",
+    "0.000900"
+   ],
+   [
+    "Other",
+    "Adapted DIME",
+    "+0.829",
+    "[0.595, 1.100]",
+    "0",
+    "0.000100",
+    "0.000900"
+   ],
+   [
+    "Other",
+    "Adapted Scout",
+    "+0.117",
+    "[-0.028, 0.278]",
+    "0",
+    "0.028499",
+    "0.256487"
+   ],
+   [
+    "Other",
+    "No request",
+    "+7.096",
+    "[6.299, 7.821]",
+    "0",
+    "0.000100",
+    "0.000900"
+   ]
+  ]
+ },
+ "5": {
+  "title": "Component removals and a separate loss-alignment diagnostic. Differences subtract the complete model MAE in µg/m³. Paired intervals are exploratory.",
+  "headers": [
+   "Comparison",
+   "MAE",
+   "Difference",
+   "95% interval"
+  ],
+  "rows": [
+   [
+    "Matched control",
+    "10.5326",
+    "-0.00074",
+    "[-0.01049, 0.00859]"
+   ],
+   [
+    "No centering",
+    "10.5385",
+    "+0.00522",
+    "[-0.00474, 0.01570]"
+   ],
+   [
+    "No lag correlation",
+    "10.5468",
+    "+0.01347",
+    "[0.00473, 0.02267]"
+   ],
+   [
+    "No forecasts",
+    "10.5392",
+    "+0.00588",
+    "[-0.00059, 0.01323]"
+   ],
+   [
+    "No age input",
+    "10.5318",
+    "-0.00151",
+    "[-0.00691, 0.00378]"
+   ],
+   [
+    "DIME, absolute loss",
+    "10.5590",
+    "+0.02565",
+    "[0.01190, 0.04017]"
+   ]
+  ]
+ },
+ "6": {
+  "title": "Single-initialization MAE and score-ensemble MAE in µg/m³ on the same primary masks.",
+  "headers": [
+   "Policy",
+   "Seed 17",
+   "Seed 43",
+   "Seed 101",
+   "Ensemble"
+  ],
+  "rows": [
+   [
+    "Station loss",
+    "10.5579",
+    "10.5306",
+    "10.5427",
+    "10.5333"
+   ],
+   [
+    "Matched control",
+    "10.5467",
+    "10.5411",
+    "10.5531",
+    "10.5326"
+   ],
+   [
+    "Tuned aggregate",
+    "10.5586",
+    "10.5534",
+    "10.5555",
+    "10.5418"
+   ],
+   [
+    "Adapted DIME",
+    "10.6622",
+    "10.6520",
+    "10.6444",
+    "10.6214"
+   ],
+   [
+    "Adapted Scout",
+    "10.5808",
+    "10.5428",
+    "10.5707",
+    "10.5457"
+   ]
+  ]
+ },
+ "7": {
+  "title": "Correlated six-station outages lasting 24 hours. Units and reference budgets follow Table 3. Each policy faced the same masks.",
+  "headers": [
+   "Policy",
+   "MAE",
+   "95% interval",
+   "RMSE",
+   "Regret",
+   "Worse (%)"
+  ],
+  "rows": [
+   [
+    "Station loss",
+    "16.0714",
+    "[14.0284, 18.2713]",
+    "32.3608",
+    "1.6295",
+    "25.70"
+   ],
+   [
+    "Matched control",
+    "15.8970",
+    "[13.8628, 18.0892]",
+    "32.1049",
+    "1.4550",
+    "24.88"
+   ],
+   [
+    "Tuned aggregate",
+    "15.9051",
+    "[13.8655, 18.0949]",
+    "32.2033",
+    "1.4631",
+    "24.69"
+   ],
+   [
+    "Fixed priority",
+    "15.9417",
+    "[13.8857, 18.1571]",
+    "32.3416",
+    "1.4997",
+    "24.65"
+   ],
+   [
+    "Oldest first",
+    "16.1864",
+    "[14.1318, 18.4016]",
+    "32.6693",
+    "1.7444",
+    "26.50"
+   ],
+   [
+    "Uncertainty",
+    "15.9143",
+    "[13.8804, 18.1047]",
+    "32.1370",
+    "1.4723",
+    "24.96"
+   ],
+   [
+    "Uniform random",
+    "16.1154",
+    "[14.0487, 18.3363]",
+    "32.6906",
+    "1.6734",
+    "25.96"
+   ],
+   [
+    "Adapted DIME",
+    "16.1553",
+    "[14.0997, 18.3810]",
+    "32.5641",
+    "1.7133",
+    "27.02"
+   ],
+   [
+    "Adapted Scout",
+    "16.2031",
+    "[14.1440, 18.4263]",
+    "32.7282",
+    "1.7611",
+    "26.67"
+   ],
+   [
+    "No request",
+    "17.7018",
+    "[15.3850, 20.1976]",
+    "35.3135",
+    "—",
+    "0.00"
+   ],
+   [
+    "All current",
+    "9.8591",
+    "[8.8727, 10.9579]",
+    "19.1209",
+    "—",
+    "14.32"
+   ],
+   [
+    "Hindsight",
+    "14.4420",
+    "[12.5880, 16.4227]",
+    "29.6667",
+    "0.0000",
+    "1.76"
+   ]
+  ]
+ },
+ "8": {
+  "title": "Eligibility and boundary checks. The interval covers matched minus station MAE in µg/m³, without multiplicity correction.",
+  "headers": [
+   "Sample",
+   "Hours",
+   "Station loss",
+   "Matched",
+   "Difference",
+   "95% interval"
+  ],
+  "rows": [
+   [
+    "Additional hours",
+    "1996",
+    "10.0123",
+    "9.9991",
+    "-0.0132",
+    "[-0.0328, 0.0065]"
+   ],
+   [
+    "Expanded sample",
+    "8700",
+    "10.4138",
+    "10.4102",
+    "-0.0036",
+    "[-0.0112, 0.0039]"
+   ],
+   [
+    "Primary after day one",
+    "6680",
+    "10.5399",
+    "10.5388",
+    "-0.0011",
+    "[-0.0109, 0.0083]"
+   ],
+   [
+    "Transfer after day one",
+    "6680",
+    "16.0518",
+    "15.8773",
+    "-0.1744",
+    "[-0.2224, -0.1274]"
+   ]
+  ]
+ },
+ "A1": {
+  "title": "Notation for a single masked replay. The mask index is suppressed.",
+  "headers": [
+   "Symbol",
+   "Definition"
+  ],
+  "rows": [
+   [
+    "$t,i,j$",
+    "Decision hour, source station and destination station"
+   ],
+   [
+    "$J,C_t,m_t$",
+    "Number of destinations, candidate set and its size"
+   ],
+   [
+    "$y_{j,t+1}$",
+    "Observed next-hour concentration in µg/m³"
+   ],
+   [
+    "$X_t,X_t^{(i)}$",
+    "Masked record before and after retrieving source i"
+   ],
+   [
+    "$F_j,e_{tj}(i)$",
+    "Forecast function and signed error at destination j"
+   ],
+   [
+    "$L_t(i),L_t(0)$",
+    "Mean absolute error after action i and with no request"
+   ],
+   [
+    "$P,B,E_P,E_B$",
+    "Policy, comparator and their respective mean losses"
+   ],
+   [
+    "$R_B$",
+    "Percentage reduction in mean loss relative to B"
+   ],
+   [
+    "$g_{tij},z_{tij}$",
+    "Raw and centered gains in absolute error at j"
+   ],
+   [
+    "$k,u$",
+    "Candidate summation index and historical hour"
+   ],
+   [
+    "$r_{tij},\\bar r_{ti},\\bar z_{ti}$",
+    "Predicted gain and destination means of predictions and targets"
+   ],
+   [
+    "$\\lambda,\\mathcal L_t$",
+    "Auxiliary weight and training loss per decision"
+   ],
+   [
+    "$d_{tij},\\bar d_{ti}$",
+    "Prediction residual for a centered gain and its destination mean"
+   ],
+   [
+    "$A,D$",
+    "Adjacency with self-links and diagonal degree matrix"
+   ],
+   [
+    "$b,M,q$",
+    "Bootstrap count, test margin and smaller tail count"
+   ]
+  ]
+ }
+}

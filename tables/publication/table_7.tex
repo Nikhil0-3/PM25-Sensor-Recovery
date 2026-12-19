@@ -1,0 +1,24 @@
+\begin{table}[!htbp]
+\centering\small
+\caption{Correlated six-station outages lasting 24 hours. Units and reference budgets follow Table 3. Each policy faced the same masks.}
+\label{tab:7}
+\setlength{\tabcolsep}{3.6pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Policy & MAE & 95\% interval & RMSE & Regret & Worse (\%) \\
+\midrule
+Station loss & 16.0714 & [14.0284, 18.2713] & 32.3608 & 1.6295 & 25.70 \\
+Matched control & 15.8970 & [13.8628, 18.0892] & 32.1049 & 1.4550 & 24.88 \\
+Tuned aggregate & 15.9051 & [13.8655, 18.0949] & 32.2033 & 1.4631 & 24.69 \\
+Fixed priority & 15.9417 & [13.8857, 18.1571] & 32.3416 & 1.4997 & 24.65 \\
+Oldest first & 16.1864 & [14.1318, 18.4016] & 32.6693 & 1.7444 & 26.50 \\
+Uncertainty & 15.9143 & [13.8804, 18.1047] & 32.1370 & 1.4723 & 24.96 \\
+Uniform random & 16.1154 & [14.0487, 18.3363] & 32.6906 & 1.6734 & 25.96 \\
+Adapted DIME & 16.1553 & [14.0997, 18.3810] & 32.5641 & 1.7133 & 27.02 \\
+Adapted Scout & 16.2031 & [14.1440, 18.4263] & 32.7282 & 1.7611 & 26.67 \\
+No request & 17.7018 & [15.3850, 20.1976] & 35.3135 & --- & 0.00 \\
+All current & 9.8591 & [8.8727, 10.9579] & 19.1209 & --- & 14.32 \\
+Hindsight & 14.4420 & [12.5880, 16.4227] & 29.6667 & 0.0000 & 1.76 \\
+\bottomrule
+\end{tabular*}
+\end{table}

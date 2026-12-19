@@ -1,0 +1,5 @@
+Words by section [250, 900, 1200, 700, 1800, 900, 1600, 1100, 500, 400] total 9350 excluding abstract 9100
+Keywords 6 sentence endings 719 mean words 13.0
+References 28 recent 22 Scopus journal articles 23 distinct journals 21 DOI redirects 28
+PASS consistent manuscript text, 9 tables including notation, 6 figures and 1 graphical abstract with 300 dpi and vector copies
+PASS declarations, hypothesis labels, 12 reviewer questions and highlight lengths [76, 67, 68, 61, 68]

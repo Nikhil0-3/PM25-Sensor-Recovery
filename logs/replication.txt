@@ -1,0 +1,7 @@
+PASS both builds produced byte-identical copies of all seven CSV tables
+PASS byte-identical console metrics
+PASS byte-identical processed measurements, action archives, manifest and prediction replays
+PASS byte-identical numerical manifest
+PASS byte-identical review PDF
+bfa059a4f2e89fff601963f578f9f546d0329ccb1e034503e0ac794ebb957dfa  project/RESULTS.sha256
+bfa059a4f2e89fff601963f578f9f546d0329ccb1e034503e0ac794ebb957dfa  repeat/RESULTS.sha256

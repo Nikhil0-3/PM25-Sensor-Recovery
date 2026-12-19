@@ -1,0 +1,6 @@
+PASS 19 recorded decision archives match pre-evaluation hashes
+PASS all 48 sweep rows, fold means and 4 validation-only minimum choices
+PASS independent prediction replay primary 33520 decisions 17 policies
+PASS independent prediction replay transfer 33520 decisions 12 policies
+PASS independent prediction replay partial 9980 decisions 12 policies
+PASS 27 paired contrasts, 9-comparison correction, interval decisions, 16 stress cells

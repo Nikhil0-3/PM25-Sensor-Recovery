@@ -1,0 +1,295 @@
+make -C code all
+make[1]: Entering directory '/workspace/scratch/451cafe0b1a1/repeat/code'
+mkdir -p ../logs ../tables ../figures ../data/processed/actions .work
+rm -f .work/*.joblib .work/*.npz ../data/processed/actions/{*.npz,SHA256SUMS}
+make run
+make[2]: Entering directory '/workspace/scratch/451cafe0b1a1/repeat/code'
+python ingest.py | tee ../logs/ingest.txt
+Raw SHA-256 d1b9261c54132f04c374f762f1e5e512af19f95c95fd6bfa1e8ac7e927e3b0b8
+Station-hours 420768 observed 412029 missing 8739
+from,until_exclusive,possible,eligible,days
+2013-03-01,2014-03-01,8735,7220,341
+2014-03-01,2014-09-01,4415,3281,171
+2014-09-01,2015-03-01,4343,3053,166
+2015-03-01,2015-09-01,4415,3460,182
+2015-09-01,2016-03-01,4367,3422,176
+2016-03-01,2017-03-01,8759,6704,353
+Additional partial test origins 1996
+python forecast.py | tee ../logs/forecast.txt
+10:22:31 Training fold 1 n 7220
+10:22:31 Training fold 3 n 13554
+10:22:31 Training fold 2 n 10501
+10:22:31 Training fold 4 n 17014
+10:22:31 Training fold 5 n 20436
+10:22:34 Quantile model fitted 0.9
+10:22:34 Quantile model fitted 0.1
+10:22:42 Forecaster fitted 1
+10:22:43 Historical actions evaluated 1
+10:22:47 Forecaster fitted 2
+10:22:49 Historical actions evaluated 2
+10:22:54 Forecaster fitted 3
+10:22:57 Historical actions evaluated 3
+10:22:59 Forecaster fitted 4
+10:23:01 Historical actions evaluated 4
+10:23:05 Forecaster fitted 5
+make test
+make[3]: Entering directory '/workspace/scratch/451cafe0b1a1/repeat/code'
+python -m unittest discover -v tests 2>&1 | tee ../logs/unit.txt
+test_analytic_derivatives (test_design.Design.test_analytic_derivatives) ... ok
+test_audit (test_design.Design.test_audit) ... ok
+test_center (test_design.Design.test_center) ... ok
+test_features (test_design.Design.test_features) ... ok
+test_mask_future (test_design.Design.test_mask_future) ... ok
+test_single_reveal (test_design.Design.test_single_reveal) ... ok
+test_ties (test_design.Design.test_ties) ... ok
+test_calendar (test_stats.StatisticalChecks.test_calendar) ... ok
+test_p (test_stats.StatisticalChecks.test_p) ... ok
+test_seasons (test_stats.StatisticalChecks.test_seasons) ... ok
+test_uniform (test_stats.StatisticalChecks.test_uniform) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.733s
+
+OK
+make[3]: Leaving directory '/workspace/scratch/451cafe0b1a1/repeat/code'
+python tuning.py | tee ../logs/validation.txt
+10:23:29 proposed 64 0.0005 1.0 fold 3 seconds 20.8 validation MAE 8.919041
+10:23:31 aggregate 64 0.0005 0.0 fold 3 seconds 23.4 validation MAE 8.924138
+10:23:31 proposed 64 0.0005 0.1 fold 3 seconds 23.5 validation MAE 8.906317
+10:23:32 proposed 64 0.0005 10.0 fold 3 seconds 24.0 validation MAE 8.917284
+10:23:40 aggregate 64 0.0005 0.0 fold 4 seconds 32.2 validation MAE 11.493699
+10:23:41 proposed 64 0.0005 0.1 fold 4 seconds 33.5 validation MAE 11.507753
+10:23:42 proposed 64 0.0005 1.0 fold 4 seconds 34.2 validation MAE 11.515002
+10:23:44 proposed 64 0.0005 10.0 fold 4 seconds 36.0 validation MAE 11.517777
+10:23:50 aggregate 64 0.0005 0.0001 fold 3 seconds 19.3 validation MAE 8.924977
+10:23:53 aggregate 64 0.0005 0.001 fold 3 seconds 21.5 validation MAE 8.922327
+10:24:01 scout 64 0.0005 0.0 fold 3 seconds 19.9 validation MAE 8.967217
+10:24:02 aggregate 64 0.0005 0.0001 fold 4 seconds 34.0 validation MAE 11.488849
+10:24:03 scout 64 0.0005 0.0001 fold 3 seconds 19.4 validation MAE 8.948636
+10:24:04 aggregate 64 0.0005 0.001 fold 4 seconds 33.1 validation MAE 11.485137
+10:24:08 dime 64 0.0005 0.0 fold 3 seconds 5.3 validation MAE 8.98294
+10:24:11 scout 64 0.0005 0.0 fold 4 seconds 30.6 validation MAE 11.511216
+10:24:11 dime 64 0.0005 0.0001 fold 3 seconds 6.6 validation MAE 8.987559
+10:24:11 dime 64 0.0005 0.0 fold 4 seconds 10.0 validation MAE 11.558472
+10:24:12 scout 64 0.0005 0.0001 fold 4 seconds 29.8 validation MAE 11.517365
+10:24:12 scout 64 0.0005 0.001 fold 3 seconds 19.1 validation MAE 8.963335
+10:24:13 dime 64 0.0005 0.0001 fold 4 seconds 9.9 validation MAE 11.55042
+10:24:16 dime 64 0.0005 0.001 fold 3 seconds 5.8 validation MAE 8.995689
+10:24:17 dime 64 0.0005 0.001 fold 4 seconds 9.2 validation MAE 11.533818
+10:24:21 scout 64 0.0005 0.001 fold 4 seconds 30.1 validation MAE 11.5201
+10:24:29 proposed 64 0.001 0.1 fold 3 seconds 18.0 validation MAE 8.911435
+10:24:32 proposed 64 0.001 1.0 fold 3 seconds 19.6 validation MAE 8.925777
+10:24:37 proposed 64 0.001 10.0 fold 3 seconds 20.4 validation MAE 8.927408
+10:24:42 aggregate 64 0.001 0.0 fold 3 seconds 21.5 validation MAE 8.934695
+10:24:43 proposed 64 0.001 0.1 fold 4 seconds 32.0 validation MAE 11.516406
+10:24:44 proposed 64 0.001 1.0 fold 4 seconds 32.3 validation MAE 11.518914
+10:24:44 proposed 64 0.001 10.0 fold 4 seconds 31.4 validation MAE 11.522819
+10:24:50 aggregate 64 0.001 0.0 fold 4 seconds 32.7 validation MAE 11.474112
+10:24:54 aggregate 64 0.001 0.0001 fold 3 seconds 21.7 validation MAE 8.931003
+10:25:03 aggregate 64 0.001 0.0001 fold 4 seconds 33.3 validation MAE 11.471769
+10:25:03 aggregate 64 0.001 0.001 fold 3 seconds 20.6 validation MAE 8.92573
+10:25:04 scout 64 0.001 0.0 fold 3 seconds 19.8 validation MAE 8.9711
+10:25:07 aggregate 64 0.001 0.001 fold 4 seconds 30.7 validation MAE 11.474024
+10:25:09 scout 64 0.001 0.0001 fold 3 seconds 19.5 validation MAE 8.962343
+10:25:10 dime 64 0.001 0.0 fold 3 seconds 6.0 validation MAE 8.97553
+10:25:12 dime 64 0.001 0.0 fold 4 seconds 9.1 validation MAE 11.563367
+10:25:13 scout 64 0.001 0.0 fold 4 seconds 29.6 validation MAE 11.520152
+10:25:15 scout 64 0.001 0.0001 fold 4 seconds 30.3 validation MAE 11.498904
+10:25:16 dime 64 0.001 0.0001 fold 3 seconds 6.2 validation MAE 8.992541
+10:25:17 dime 64 0.001 0.0001 fold 4 seconds 9.5 validation MAE 11.581336
+10:25:18 dime 64 0.001 0.001 fold 3 seconds 6.1 validation MAE 9.009504
+10:25:20 dime 64 0.001 0.001 fold 4 seconds 10.1 validation MAE 11.558953
+10:25:21 scout 64 0.001 0.001 fold 3 seconds 18.8 validation MAE 8.961309
+10:25:24 scout 64 0.001 0.001 fold 4 seconds 30.8 validation MAE 11.496264
+10:25:26 proposed 32 0.0005 0.1 fold 3 seconds 11.0 validation MAE 8.911094
+10:25:27 proposed 32 0.0005 1.0 fold 3 seconds 10.4 validation MAE 8.938215
+10:25:30 proposed 32 0.0005 0.1 fold 4 seconds 17.4 validation MAE 11.502493
+10:25:32 proposed 32 0.0005 1.0 fold 4 seconds 16.0 validation MAE 11.542359
+10:25:32 proposed 32 0.0005 10.0 fold 3 seconds 11.5 validation MAE 8.93201
+10:25:35 proposed 32 0.0005 10.0 fold 4 seconds 17.0 validation MAE 11.5332
+10:25:35 aggregate 32 0.0005 0.0 fold 3 seconds 10.5 validation MAE 8.901789
+10:25:38 aggregate 32 0.0005 0.0001 fold 3 seconds 10.8 validation MAE 8.902963
+10:25:39 aggregate 32 0.0005 0.0 fold 4 seconds 17.7 validation MAE 11.510897
+10:25:42 scout 32 0.0005 0.0 fold 3 seconds 7.3 validation MAE 8.95168
+10:25:42 aggregate 32 0.0005 0.0001 fold 4 seconds 16.6 validation MAE 11.509755
+10:25:43 aggregate 32 0.0005 0.001 fold 3 seconds 11.5 validation MAE 8.906894
+10:25:43 scout 32 0.0005 0.0 fold 4 seconds 11.9 validation MAE 11.504349
+10:25:46 dime 32 0.0005 0.0 fold 3 seconds 3.1 validation MAE 8.980932
+10:25:46 scout 32 0.0005 0.0001 fold 3 seconds 8.0 validation MAE 8.944692
+10:25:46 aggregate 32 0.0005 0.001 fold 4 seconds 16.2 validation MAE 11.509175
+10:25:48 scout 32 0.0005 0.0001 fold 4 seconds 13.2 validation MAE 11.509661
+10:25:48 dime 32 0.0005 0.0 fold 4 seconds 6.0 validation MAE 11.540965
+10:25:50 dime 32 0.0005 0.0001 fold 4 seconds 6.2 validation MAE 11.552368
+10:25:50 scout 32 0.0005 0.001 fold 3 seconds 7.6 validation MAE 8.948426
+10:25:50 dime 32 0.0005 0.0001 fold 3 seconds 3.9 validation MAE 8.996261
+10:25:50 dime 32 0.0005 0.001 fold 3 seconds 4.0 validation MAE 8.981277
+10:25:51 scout 32 0.0005 0.001 fold 4 seconds 12.0 validation MAE 11.504988
+10:25:53 dime 32 0.0005 0.001 fold 4 seconds 6.5 validation MAE 11.575915
+10:26:00 proposed 32 0.001 0.1 fold 3 seconds 11.9 validation MAE 8.913078
+10:26:01 proposed 32 0.001 1.0 fold 3 seconds 11.5 validation MAE 8.925741
+10:26:02 proposed 32 0.001 10.0 fold 3 seconds 12.0 validation MAE 8.927932
+10:26:05 aggregate 32 0.001 0.0 fold 3 seconds 12.2 validation MAE 8.909147
+10:26:08 proposed 32 0.001 0.1 fold 4 seconds 19.5 validation MAE 11.492852
+10:26:10 proposed 32 0.001 1.0 fold 4 seconds 20.7 validation MAE 11.509109
+10:26:11 proposed 32 0.001 10.0 fold 4 seconds 20.7 validation MAE 11.526143
+10:26:11 aggregate 32 0.001 0.0 fold 4 seconds 19.9 validation MAE 11.521653
+10:26:16 aggregate 32 0.001 0.0001 fold 3 seconds 14.5 validation MAE 8.913847
+10:26:18 aggregate 32 0.001 0.001 fold 3 seconds 13.5 validation MAE 8.919657
+10:26:19 scout 32 0.001 0.0 fold 3 seconds 8.8 validation MAE 8.946989
+10:26:20 aggregate 32 0.001 0.0001 fold 4 seconds 19.5 validation MAE 11.503565
+10:26:20 scout 32 0.001 0.0001 fold 3 seconds 9.1 validation MAE 8.950715
+10:26:21 scout 32 0.001 0.0 fold 4 seconds 13.6 validation MAE 11.511544
+10:26:23 aggregate 32 0.001 0.001 fold 4 seconds 20.7 validation MAE 11.504074
+10:26:24 scout 32 0.001 0.0001 fold 4 seconds 13.0 validation MAE 11.507534
+10:26:24 dime 32 0.001 0.0 fold 3 seconds 4.2 validation MAE 8.964956
+10:26:25 dime 32 0.001 0.0 fold 4 seconds 5.6 validation MAE 11.591022
+10:26:25 dime 32 0.001 0.0001 fold 3 seconds 4.0 validation MAE 8.987384
+10:26:27 dime 32 0.001 0.0001 fold 4 seconds 6.6 validation MAE 11.563341
+10:26:27 scout 32 0.001 0.001 fold 3 seconds 8.5 validation MAE 8.950577
+10:26:27 dime 32 0.001 0.001 fold 3 seconds 3.7 validation MAE 8.983647
+10:26:28 scout 32 0.001 0.001 fold 4 seconds 12.2 validation MAE 11.488658
+10:26:29 dime 32 0.001 0.001 fold 4 seconds 6.1 validation MAE 11.575079
+     kind  width1  width2     lr  varying_weight     val1      val2  mean_mae  selected
+aggregate      64      32 0.0010           0.001 8.925730 11.474024 10.199877      True
+     dime      32      16 0.0005           0.000 8.980932 11.540965 10.260949      True
+ proposed      32      16 0.0010           0.100 8.913078 11.492852 10.202965      True
+    scout      32      16 0.0010           0.001 8.950577 11.488658 10.219617      True
+python scenarios.py | tee ../logs/masks.txt
+10:26:32 Masked cases only partial 9980
+10:26:34 Masked cases only g2_1 33520
+10:26:35 Masked cases only g2_6 33520
+10:26:35 Masked cases only g2_12 33520
+10:26:35 Masked cases only g2_24 33520
+10:26:36 Masked cases only g3_1 33520
+10:26:36 Masked cases only primary 33520
+10:26:37 Masked cases only g3_6 33520
+10:26:37 Masked cases only transfer 33520
+10:26:39 Masked cases only g3_12 33520
+10:26:40 Masked cases only g3_24 33520
+10:26:41 Masked cases only g4_6 33520
+10:26:41 Masked cases only g4_1 33520
+10:26:41 Masked cases only g4_24 33520
+10:26:41 Masked cases only g4_12 33520
+10:26:43 Masked cases only g6_1 33520
+10:26:43 Masked cases only g6_6 33520
+10:26:45 Masked cases only g6_12 33520
+10:26:45 Masked cases only g6_24 33520
+python refit.py | tee ../logs/refit.txt
+Configurations {'aggregate': (64, 0.001, 0.001), 'dime': (32, 0.0005, 0.0), 'proposed': (32, 0.001, 0.1), 'scout': (32, 0.001, 0.001), 'matched': (32, 0.001, 0.1), 'uncentered': (32, 0.001, 0.1), 'no_corr': (32, 0.001, 0.1), 'no_forecast': (32, 0.001, 0.1), 'no_age': (32, 0.001, 0.1), 'dime_abs': (32, 0.0005, 0.0)}
+10:26:55 Refitted matched 43
+10:26:55 Refitted proposed 17
+10:26:56 Refitted proposed 43
+10:26:56 Refitted matched 17
+10:26:56 Refitted uncentered 43
+10:26:56 Refitted matched 101
+10:26:56 Refitted proposed 101
+10:26:56 Refitted uncentered 17
+10:27:04 Refitted uncentered 101
+10:27:05 Refitted no_forecast 17
+10:27:05 Refitted no_corr 17
+10:27:06 Refitted no_forecast 101
+10:27:06 Refitted no_corr 43
+10:27:06 Refitted no_forecast 43
+10:27:06 Refitted no_age 17
+10:27:07 Refitted no_corr 101
+10:27:12 Refitted scout 17
+10:27:12 Refitted no_age 43
+10:27:13 Refitted scout 101
+10:27:13 Refitted scout 43
+10:27:13 Refitted no_age 101
+10:27:15 Refitted dime 101
+10:27:16 Refitted dime 17
+10:27:16 Refitted dime 43
+10:27:16 Refitted dime_abs 43
+10:27:16 Refitted dime_abs 17
+10:27:18 Refitted dime_abs 101
+10:27:20 Refitted aggregate 17
+10:27:20 Refitted aggregate 101
+10:27:20 Refitted aggregate 43
+python decisions.py | tee ../logs/decisions.txt
+PASS all fitted pre-query scores invariant to changes in hidden current and future values across 9 audit cases
+10:27:23 Actions recorded partial
+10:27:24 Actions recorded g2_6
+10:27:25 Actions recorded g2_24
+10:27:25 Actions recorded g2_12
+10:27:25 Actions recorded g2_1
+10:27:27 Actions recorded g3_1
+10:27:27 Actions recorded g3_6
+10:27:29 Actions recorded g3_12
+10:27:29 Actions recorded g3_24
+10:27:30 Actions recorded primary
+10:27:30 Actions recorded transfer
+10:27:30 Actions recorded g4_1
+10:27:31 Actions recorded g4_6
+10:27:32 Actions recorded g4_12
+10:27:32 Actions recorded g4_24
+10:27:36 Actions recorded g6_1
+10:27:37 Actions recorded g6_12
+10:27:38 Actions recorded g6_6
+10:27:38 Actions recorded g6_24
+10:27:38 All decisions frozen. Alternative actions may now be scored.
+python evaluate.py | tee ../logs/evaluation.txt
+10:27:44 Replayed partial 1996 origins
+10:27:49 Replayed g2_6 6704 origins
+10:27:49 Replayed g2_1 6704 origins
+10:27:49 Replayed g2_12 6704 origins
+10:27:49 Replayed g2_24 6704 origins
+10:27:53 Replayed g3_1 6704 origins
+10:27:53 Replayed primary 6704 origins
+10:27:57 Replayed g3_6 6704 origins
+10:28:02 Replayed g3_24 6704 origins
+10:28:02 Replayed g3_12 6704 origins
+10:28:02 Replayed transfer 6704 origins
+10:28:05 Replayed g4_1 6704 origins
+10:28:06 Replayed g4_6 6704 origins
+10:28:09 Replayed g4_12 6704 origins
+10:28:10 Replayed g4_24 6704 origins
+10:28:19 Replayed g6_1 6704 origins
+10:28:25 Replayed g6_12 6704 origins
+10:28:25 Replayed g6_6 6704 origins
+10:28:25 Replayed g6_24 6704 origins
+make results
+make[3]: Entering directory '/workspace/scratch/451cafe0b1a1/repeat/code'
+python inference.py | tee ../logs/metrics.txt
+TEST | Beijing | next-hour PM2.5 | units: ug/m3 | single retrieval
+Primary origins: 6704 | mask replicates: 5 | ensemble seeds: 17,43,101
+95% paired bootstrap: 20000 replicates, 7-day calendar blocks within seasons
+     policy     mae    lo95    hi95    rmse  regret
+   proposed 10.5333  9.4143 11.7752 20.5343  0.6904
+    matched 10.5326  9.4154 11.7702 20.5218  0.6896
+  aggregate 10.5418  9.4172 11.7867 20.5590  0.6988
+      fixed 10.6649  9.5238 11.9325 20.9746  0.8219
+     oldest 10.6079  9.4848 11.8526 20.7514  0.7650
+uncertainty 10.5829  9.4592 11.8314 20.6297  0.7400
+     random 10.7543  9.6030 12.0332 21.1903  0.9114
+       dime 10.6214  9.4971 11.8687 20.7282  0.7785
+      scout 10.5457  9.4258 11.7879 20.6157  0.7027
+       none 11.3379 10.0966 12.7164 22.3390      --
+        all  9.6057  8.6375 10.6851 18.7156      --
+     oracle  9.8429  8.8001 11.0010 19.2345  0.0000
+Transfer | six correlated stations, 24-hour gaps
+  policy     mae    lo95    hi95    rmse  regret
+proposed 16.0714 14.0284 18.2713 32.3608  1.6295
+ matched 15.8970 13.8628 18.0892 32.1049  1.4550
+Relative MAE improvement (%) | familywise 95% intervals | two-sided bootstrap vs margin
+      hyp    baseline  gain_pct  lo_fwer95  hi_fwer95  margin_pct  p_margin  p_margin_adjusted      decision
+       H1     matched -0.006988  -0.132592   0.123867           0  0.890355           1.000000  inconclusive
+       H2      random  2.055368   1.680745   2.402753           1  0.000100           0.000900     supported
+       H2       fixed  1.233598   0.840717   1.630379           1  0.105795           0.952152  inconclusive
+       H2      oldest  0.703613   0.447395   0.982380           1  0.002600           0.023399 not supported
+       H2 uncertainty  0.468887   0.194597   0.743206           1  0.000100           0.000900 not supported
+       H3     matched -1.097152  -1.529380  -0.664146           0  0.000100           0.000900 not supported
+secondary        dime  0.829289   0.595130   1.099614           0  0.000100           0.000900     supported
+secondary       scout  0.117172  -0.027966   0.278054           0  0.028499           0.256487  inconclusive
+secondary        none  7.096215   6.299347   7.821162           0  0.000100           0.000900     supported
+H1 inconclusive | H2 not supported | H3 not supported
+python verify.py | tee ../logs/checks.txt
+PASS 19 recorded decision archives match pre-evaluation hashes
+PASS all 48 sweep rows, fold means and 4 validation-only minimum choices
+PASS independent prediction replay primary 33520 decisions 17 policies
+PASS independent prediction replay transfer 33520 decisions 12 policies
+PASS independent prediction replay partial 9980 decisions 12 policies
+PASS 27 paired contrasts, 9-comparison correction, interval decisions, 16 stress cells
+make[3]: Leaving directory '/workspace/scratch/451cafe0b1a1/repeat/code'
+make[2]: Leaving directory '/workspace/scratch/451cafe0b1a1/repeat/code'
+make[1]: Leaving directory '/workspace/scratch/451cafe0b1a1/repeat/code'
