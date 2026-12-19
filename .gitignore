@@ -1,5 +1,8 @@
 data/raw/PRSA2017_Data_20130301-20170228/
 .git.bak-*/
+logs/
+figures/
+tables/
 .venv/
 venv/
 __pycache__/

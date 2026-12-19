@@ -10,21 +10,21 @@ source .venv/bin/activate   # On Windows: .venv\Scripts\activate
 pip install -r code/requirements.txt
 ```
 
-### Offline Verification
+### Verification and Unit Tests
 
-Run from `code/`:
+Check tracked file integrity from the repository root:
 
 ```bash
-python verify.py
-python check_inference.py
-python -m unittest discover -v tests
+sha256sum -c checksums.sha256
 ```
 
-From the repository root, check file manifests with:
+After running the pipeline (which creates `code/.work/data.npz`, `tables/`, and `logs/` locally — all gitignored), run the unit tests and verification scripts:
 
 ```bash
-sha256sum -c RESULTS.sha256
-sha256sum -c checksums.sha256
+sha256sum -c RESULTS.sha256          # from repository root
+python -m unittest discover -v tests # from code/
+python verify.py                     # from code/
+python check_inference.py            # from code/
 ```
 
 ### Full Pipeline Execution

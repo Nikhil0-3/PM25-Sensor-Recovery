@@ -1,1 +1,0 @@
-PASS 234 literal numeric occurrences including settings and formula constants, 134 verified against computed values
